@@ -1,0 +1,63 @@
+{
+  "Policies": [
+    {
+      "PolicyName": "SyntheticOverpermissivePolicy",
+      "PolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "FullWildcardAdmin",
+            "Effect": "Allow",
+            "Action": "*",
+            "Resource": "*"
+          },
+          {
+            "Sid": "PrivilegeEscalationVectors",
+            "Effect": "Allow",
+            "Action": [
+              "iam:PassRole",
+              "iam:CreatePolicyVersion",
+              "iam:AttachUserPolicy",
+              "sts:AssumeRole"
+            ],
+            "Resource": "*"
+          },
+          {
+            "Sid": "SensitiveKmsWithoutMfa",
+            "Effect": "Allow",
+            "Action": [
+              "kms:DisableKey",
+              "s3:DeleteBucket"
+            ],
+            "Resource": "arn:aws:kms:us-east-1:000000000000:key/synthetic-key-1"
+          },
+          {
+            "Sid": "ExplicitDenyRoot",
+            "Effect": "Deny",
+            "Action": "*",
+            "Resource": "*",
+            "Condition": {
+              "Bool": {
+                "aws:MultiFactorAuthPresent": "false"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "RoleName": "SyntheticOpenTrustRole",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "UnrestrictedWildcardTrust",
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      }
+    }
+  ]
+}

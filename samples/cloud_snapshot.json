@@ -1,0 +1,88 @@
+{
+  "account_id": "000000000000",
+  "region": "us-east-1",
+  "s3_buckets": [
+    {
+      "name": "synthetic-public-assets",
+      "acl": "public-read",
+      "encrypted": false,
+      "public_access_block": {
+        "block_public_acls": false,
+        "block_public_policy": true,
+        "ignore_public_acls": true,
+        "restrict_public_buckets": true
+      }
+    },
+    {
+      "name": "synthetic-secure-archive",
+      "acl": "private",
+      "encrypted": true,
+      "public_access_block": {
+        "block_public_acls": true,
+        "block_public_policy": true,
+        "ignore_public_acls": true,
+        "restrict_public_buckets": true
+      }
+    }
+  ],
+  "ebs_volumes": [
+    {
+      "id": "vol-00000001",
+      "encrypted": false,
+      "size_gb": 100
+    },
+    {
+      "id": "vol-00000002",
+      "encrypted": true,
+      "size_gb": 50
+    }
+  ],
+  "rds_instances": [
+    {
+      "id": "synthetic-orders-db",
+      "engine": "postgres",
+      "storage_encrypted": false,
+      "backup_retention_period": 0
+    }
+  ],
+  "security_groups": [
+    {
+      "id": "sg-00000001",
+      "name": "synthetic-open-sg",
+      "ingress": [
+        {
+          "from_port": 22,
+          "to_port": 22,
+          "protocol": "tcp",
+          "cidr_blocks": ["0.0.0.0/0"]
+        },
+        {
+          "from_port": 5432,
+          "to_port": 5432,
+          "protocol": "tcp",
+          "ipv6_cidr_blocks": ["::/0"]
+        },
+        {
+          "from_port": 443,
+          "to_port": 443,
+          "protocol": "tcp",
+          "cidr_blocks": ["10.0.0.0/8"]
+        }
+      ]
+    }
+  ],
+  "cloudtrail": [
+    {
+      "name": "synthetic-org-trail",
+      "is_logging": false,
+      "is_multi_region_trail": true
+    }
+  ],
+  "vpcs": [
+    {
+      "id": "vpc-00000001",
+      "cidr_block": "10.0.0.0/16",
+      "flow_logs_enabled": false
+    }
+  ]
+}
